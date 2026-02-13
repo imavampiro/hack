@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Терминальный взлом</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0a0e12;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .terminal {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #000000;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0,255,0,0.2);
+            border: 1px solid #00ff00;
+        }
+        .output {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .input-line {
+            display: flex;
+            margin-top: 20px;
+        }
+        .prompt {
+            color: #00ff00;
+            margin-right: 10px;
+        }
+        input {
+            background: transparent;
+            border: none;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            flex: 1;
+            outline: none;
+        }
+        .blink {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        .red { color: #ff4444; }
+        .green { color: #00ff00; }
+        .yellow { color: #ffff00; }
+        .blue { color: #0066ff; }
+        .purple { color: #ff00ff; }
+        .cyan { color: #00ffff; }
+        .dim { opacity: 0.7; }
+        .bold { font-weight: bold; }
+        .progress-bar {
+            background: #1a1a1a;
+            height: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #00cc00);
+            width: 0%;
+            transition: width 0.1s;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal" id="terminal">
+        <div class="output" id="output"></div>
+        <div class="input-line">
+            <span class="prompt">$</span>
+            <input type="text" id="commandInput" placeholder="введи имя жертвы..." autofocus>
+        </div>
+    </div>
+
+    <script>
+        const output = document.getElementById('output');
+        const input = document.getElementById('commandInput');
+        let target = 'ДРУГ';
+        let step = 0;
+
+        function addText(text, color = 'green', delay = 30) {
+            return new Promise(resolve => {
+                let i = 0;
+                const element = document.createElement('div');
+                element.style.color = color;
+                output.appendChild(element);
+                
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(type, delay);
+                    } else {
+                        resolve();
+                    }
+                }
+                type();
+            });
+        }
+
+        function addLine(text, color = 'green') {
+            const element = document.createElement('div');
+            element.style.color = color;
+            element.innerHTML = text;
+            output.appendChild(element);
+        }
+
+        async function startHack() {
+            // Очистка
+            output.innerHTML = '';
+            
+            // Заголовок
+            await addText('╔══════════════════════════════════════╗', 'red', 20);
+            await addText('║    🔥 ТЕРМИНАЛЬНЫЙ ВЗЛОМ v1.0 🔥    ║', 'red', 20);
+            await addText('╚══════════════════════════════════════╝', 'red', 20);
+            
+            await addText('', 'green');
+            await addText(`[>] Цель установлена: ${target}`, 'cyan');
+            await addText('[>] Запуск сканера уязвимостей...', 'cyan');
+            
+            // Прогресс бар
+            await addText('[+] Прогресс:', 'green');
+            const progressDiv = document.createElement('div');
+            progressDiv.innerHTML = '<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>';
+            output.appendChild(progressDiv);
+            
+            for (let i = 0; i <= 100; i++) {
+                document.getElementById('progressFill').style.width = i + '%';
+                await new Promise(r => setTimeout(r, 30));
+            }
+            
+            // Файлы
+            await addText('[✓] Доступ получен!', 'green');
+            await addText('', 'green');
+            await addText('[!] Найдено 8 файлов с данными:', 'yellow');
+            
+            const files = [
+                'passwords.txt', 'bank_cards.db', 'secret_photos.zip',
+                'telegram_session.json', 'whatsapp_backup.db', 'crypto_wallet.dat'
+            ];
+            
+            for (const file of files) {
+                await addText(`  ▶ ${file} (${Math.floor(Math.random() * 500 + 50)} MB) — загружено`, 'red');
+                await new Promise(r => setTimeout(r, 300));
+            }
+            
+            // Страшная часть
+            await addText('', 'green');
+            await addText('[!] Обнаружена защита! ANTI-HACK v3.12', 'red');
+            await addText('[*] Обход файрвола...', 'yellow');
+            
+            for (let i = 0; i <= 100; i+=5) {
+                document.getElementById('progressFill').style.width = i + '%';
+                await new Promise(r => setTimeout(r, 50));
+            }
+            
+            await addText('[✓] Защита отключена!', 'green');
+            await addText('', 'green');
+            await addText('[☠] Активация удаленного управления...', 'purple');
+            
+            // Команды
+            const commands = [
+                '> Установка бэкдора... ГОТОВО',
+                `> Сбор геолокации... ШИРОТА: 55.7558, ДОЛГОТА: 37.6173`,
+                `> Получение IMEI... ${Math.floor(Math.random() * 999999999999999)}`,
+                '> Доступ к камере... АКТИВИРОВАН',
+                '> Чтение SMS... 127 СООБЩЕНИЙ'
+            ];
+            
+            for (const cmd of commands) {
+                await addText(cmd, 'red');
+                await new Promise(r => setTimeout(r, 400));
+            }
+            
+            // Обратный отсчет
+            await addText('', 'yellow');
+            await addText('[⚠] СИСТЕМА БУДЕТ ЗАБЛОКИРОВАНА ЧЕРЕЗ:', 'yellow');
+            
+            for (let i = 5; i > 0; i--) {
+                await addText(`    ⏱️ ${i}...`, 'red');
+                await new Promise(r => setTimeout(r, 1000));
+            }
+            
+            // Финал
+            output.innerHTML = '';
+            await addText('╔════════════════════════════════════╗', 'green');
+            await addText('║          🎉 ТЫ ВЗЛОМАН! 🎉        ║', 'green');
+            await addText('╚════════════════════════════════════╝', 'green');
+            await addText('', 'green');
+            await addText(`Твой телефон не взломан, ${target}. Это просто шутка!`, 'white');
+            await addText('Но теперь ты знаешь, каково это — быть жертвой хакера ;)', 'white');
+            await addText('', 'cyan');
+            await addText('✨ Сделано с любовью ✨', 'cyan');
+        }
+
+        input.addEventListener('keypress', async (e) => {
+            if (e.key === 'Enter') {
+                const value = input.value.trim();
+                input.disabled = true;
+                
+                if (value) {
+                    target = value.toUpperCase();
+                    addLine(`$ ${value}`, 'green');
+                } else {
+                    addLine('$', 'green');
+                }
+                
+                input.value = '';
+                await startHack();
+                
+                // Добавляем кнопку рестарта
+                setTimeout(() => {
+                    addLine('', 'dim');
+                    addLine('Нажми F5 чтобы перезапустить', 'dim');
+                    input.disabled = false;
+                    input.focus();
+                }, 2000);
+            }
+        });
+
+        // Приветствие
+        addLine('Добро пожаловать в терминальный взлом v1.0', 'cyan');
+        addLine('Введите имя жертвы и нажмите Enter...', 'yellow');
+        addLine('', 'green');
+    </script>
+</body>
+</html>
